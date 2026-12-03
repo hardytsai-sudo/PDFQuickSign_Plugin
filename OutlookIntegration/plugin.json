@@ -1,0 +1,28 @@
+{
+  "id": "outlook-integration",
+  "name": "Outlook 整合管理",
+  "version": "0.2.2",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "requires_capabilities": [
+    "runtime.integrity",
+    "runtime.worker_package",
+    "commands.external_surface"
+  ],
+  "runtime": {
+    "mode": "worker",
+    "worker": "worker/PDFQuickSign.OutlookPlugin.exe",
+    "integrity": "runtime-integrity.sha256"
+  },
+  "commands": [
+    {
+      "id": "manage",
+      "label": "Outlook 註冊／修復",
+      "group": "document",
+      "mode": "workspace",
+      "requires": "none",
+      "surfaces": ["external"],
+      "icon": "mail"
+    }
+  ]
+}
